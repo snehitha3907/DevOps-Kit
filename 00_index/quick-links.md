@@ -126,6 +126,7 @@
 - [Build a custom provider with the plugin framework](../OpenTofu/docs/opentofu-provider-development-custom-provider.md)
 
 ### Provision with Pulumi
+- [Pulumi first stack](../learn/12-electives/07-pulumi-first-stack.md) — Recreate a VPC in Pulumi and compare it to Terraform.
 
 - [Pulumi primer](../plm/notes/0000-primer-plm.md)
 - [Install the CLI and init a project](../plm/scripts/2026-09-19-install-pulumi-cli-and-init-project.sh)
@@ -229,6 +230,8 @@
 - [Audit Actions usage across the org's repos](../GitHub/notebooks/analyzing-github-actions-usage-across-org-repos.ipynb)
 
 ### Ship with GitLab CI
+- [GitLab CI sample app pipeline](../GitLab CI/configs/gitlab-ci-sample-app-build-scan-push.yml) — Sample app build, scan, and push pipeline.
+- [GitLab CI pipeline notes](../learn/12-electives/04-gitlab-ci-pipeline.md) — Elective notes on GitLab CI pipelines.
 
 - [GitLab CI/CD primer](../GitLab CI/notes/0000-primer-gitlab-ci-cd.md)
 - [Runner setup, variables, and artifacts trip-ups](../GitLab CI/notes/2026-09-19-gitlab-ci-runner-variables-artifacts.md)
@@ -265,6 +268,7 @@
 - [Package the sample app with Helm](../learn/07-kubernetes/06-helm-package-app.md) — build and install a Helm chart for the sample app
 
 ### Sync a GitOps app
+- [Flux as a GitOps alternative](../learn/12-electives/08-flux-gitops-alternative.md) — Elective notes comparing Flux to ArgoCD.
 
 - [ArgoCD quickstart](../ArgoCD/notes/2026-08-11-argocd-quickstart.md)
 - [Wire ArgoCD to a private GitHub repo](../ArgoCD/docs/how-i-wired-argocd-with-github-for-gitops-deployment.md)
@@ -391,6 +395,7 @@
 - [Build a multi-panel service dashboard via Grafana HTTP API](../graf/scripts/build-multi-panel-service-dashboard-via-http-api.py)
 
 ### Ship metrics to Grafana Cloud
+- [Grafana Cloud datasource config](../Grafana Cloud/configs/grafana-cloud-datasource.yaml) — Datasource provisioning for Grafana Cloud.
 
 - [First hosted dashboard in Grafana Cloud](../grafc/notes/2026-09-30-first-hosted-dashboard.md)
 - [Agent scrape config — unix exporter on a 15s interval](../grafc/configs/2026-09-30-minimal-metrics-scrape-config.yaml)
