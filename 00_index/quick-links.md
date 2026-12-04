@@ -26,6 +26,9 @@
 - [Install a GitLab runner and register it](../GitLab CI/scripts/2026-06-22-install-runner-and-register.sh)
 - [Install the Flux CLI and run a pre-flight check](../FluxCD/scripts/2026-09-19-install-flux-cli-and-run-flux-check-pre.sh)
 - [Install the ArgoCD CLI and reach the UI](../ArgoCD/scripts/2026-07-23-install-argocd-and-access-ui.sh)
+- [Install the AWS CLI v2 and configure it](../AWS/scripts/2026-07-12-install-aws-cli-v2-and-configure.sh)
+- [Install the Azure CLI and log in](../Azure/scripts/2026-07-13-install-azure-cli-and-login.sh)
+- [Install gcloud and configure credentials](../GCP/scripts/2026-07-16-install-gcloud-cli-and-configure-creds.sh)
 
 ### Read a primer first
 
@@ -126,8 +129,8 @@
 - [Build a custom provider with the plugin framework](../OpenTofu/docs/opentofu-provider-development-custom-provider.md)
 
 ### Provision with Pulumi
-- [Pulumi first stack](../learn/12-electives/07-pulumi-first-stack.md) — Recreate a VPC in Pulumi and compare it to Terraform.
 
+- [Pulumi first stack](../learn/12-electives/07-pulumi-first-stack.md) — Recreate a VPC in Pulumi and compare it to Terraform.
 - [Pulumi primer](../plm/notes/0000-primer-plm.md)
 - [Install the CLI and init a project](../plm/scripts/2026-09-19-install-pulumi-cli-and-init-project.sh)
 - [Quickstart trip-ups — plugins, stack config, state, destroy](../plm/notes/2026-09-30-pulumi-quickstart-trip-ups.md)
@@ -230,9 +233,9 @@
 - [Audit Actions usage across the org's repos](../GitHub/notebooks/analyzing-github-actions-usage-across-org-repos.ipynb)
 
 ### Ship with GitLab CI
+
 - [GitLab CI sample app pipeline](../GitLab CI/configs/gitlab-ci-sample-app-build-scan-push.yml) — Sample app build, scan, and push pipeline.
 - [GitLab CI pipeline notes](../learn/12-electives/04-gitlab-ci-pipeline.md) — Elective notes on GitLab CI pipelines.
-
 - [GitLab CI/CD primer](../GitLab CI/notes/0000-primer-gitlab-ci-cd.md)
 - [Runner setup, variables, and artifacts trip-ups](../GitLab CI/notes/2026-09-19-gitlab-ci-runner-variables-artifacts.md)
 - [Stages, cache, and artifacts](../GitLab CI/configs/2026-09-20-minimal-pipeline-stages-cache-artifacts.yaml)
@@ -263,126 +266,14 @@
 - [Reusable custom-resource reconciliation core](../Kubernetes/scripts/custom-resource-reconciliation-controller.go)
 - [Kubebuilder operator scaffold](../Kubernetes/templates/kubebuilder-operator-scaffold/README.md)
 - [Run the sample app on a local cluster](../learn/07-kubernetes/02-k8s-deploy-app.md) — deploy the sample app to a local Kubernetes cluster
-- [Configuration, secrets, and ingress](../learn/07-kubernetes/03-k8s-config-and-ingress.md) — configure secrets, config maps, and ingress for the sample app
-- [Probes, limits, and HPA](../learn/07-kubernetes/04-k8s-probes-limits-hpa.md) — add liveness/readiness probes, limits, and autoscaling
-- [Package the sample app with Helm](../learn/07-kubernetes/06-helm-package-app.md) — build and install a Helm chart for the sample app
 
-### Sync a GitOps app
-- [Flux as a GitOps alternative](../learn/12-electives/08-flux-gitops-alternative.md) — Elective notes comparing Flux to ArgoCD.
-
-- [ArgoCD quickstart](../ArgoCD/notes/2026-08-11-argocd-quickstart.md)
-- [Wire ArgoCD to a private GitHub repo](../ArgoCD/docs/how-i-wired-argocd-with-github-for-gitops-deployment.md)
-- [ArgoCD + Vault + External Secrets integration](../ArgoCD/docs/argocd-vault-external-secrets.md)
-- [Build an Application and drive a sync to health](../ArgoCD/scripts/build-argocd-application-from-scratch.sh)
-- [ArgoCD Application helper over REST API](../ArgoCD/scripts/argocd-application-helper.py)
-- [First ArgoCD Application manifest](../ArgoCD/configs/2026-07-23-first-application-manifest.yaml)
-- [Multi-cluster guestbook ApplicationSet](../ArgoCD/configs/guestbook-applicationset-multi-cluster.yaml)
-- [Multi-cluster fleet ApplicationSet](../ArgoCD/manifests/multi-cluster-fleet-applicationset.yaml)
-- [Sync an app and verify health](../ArgoCD/snippets/2026-09-09-sync-app-and-verify-health.sh)
-- [Flux quickstart trip-ups](../FluxCD/notes/2026-09-30-flux-quickstart-trip-ups.md)
-- [Minimal Flux GitRepository and Kustomization](../FluxCD/configs/2026-09-30-minimal-gitrepository-and-kustomization.yaml)
-- [Flux HelmRelease with image automation](../FluxCD/configs/helmrelease-image-automation.yaml)
-- [Flux CLI command surface](../FluxCD/notes/2026-09-19-explore-flux-cli-command-surface.md)
-- [Install the Flux CLI and run `flux check --pre`](../FluxCD/scripts/2026-09-19-install-flux-cli-and-run-flux-check-pre.sh)
-- [Bootstrap Flux on kind](../FluxCD/scripts/bootstrap-flux-on-kind.sh)
-
-### Work with AWS
-
-- [AWS CLI quickstart walkthrough](../AWS/scripts/2026-08-14-aws-cli-quickstart-walkthrough.sh)
-- [List EC2 instances and S3 buckets](../AWS/snippets/2026-08-12-list-ec2-and-s3.sh)
-- [List and tag EC2 instances](../AWS/snippets/2026-08-16-list-and-tag-ec2-instances.sh)
-- [Build a VPC with EC2 and RDS end to end](../AWS/scripts/build-vpc-ec2-rds-stack.py)
-- [VPC with private endpoints (CDK)](../AWS/scripts/vpc-with-private-endpoints.py)
-- [Multi-account baseline with a CloudFormation StackSet](../AWS/templates/cloudformation-multi-account-stack-set/README.md)
-- [Scope least-privilege IAM policies](../AWS/docs/iam-policy-least-privilege-walkthrough.md)
-- [boto3 vs CloudFormation vs CDK on the same stack](../AWS/notebooks/comparing-deployment-approaches-boto3-cloudformation-cdk.ipynb)
-
-### Work with Azure
-
-- [First login and resource list](../Azure/notes/2026-09-18-first-login-and-resource-list.md)
-- [Azure quickstart trip-ups](../Azure/notes/2026-08-23-azure-quickstart-trip-ups.md)
-- [CLI vs Bicep vs Python SDK](../Azure/docs/comparing-azure-cli-bicep-python-sdk.md)
-- [Create a resource group and list regions](../Azure/snippets/2026-08-23-create-resource-group-and-list-regions.sh)
-- [Create a VNet, NSG, and Linux VM](../Azure/snippets/2026-09-16-create-vnet-nsg-and-linux-vm.sh)
-- [VM scale set with a load balancer](../Azure/scripts/azure-vm-scale-set-autoscaling.sh)
-- [Run two microservices on Container Apps](../Azure/configs/container-apps-microservices.yaml)
-- [Ship Bicep through an Azure DevOps pipeline](../Azure/docs/azure-devops-pipeline-bicep-integration.md)
-- [Delete leftover resource groups by prefix](../Azure/scripts/resource-group-cleanup.sh)
-- [Scheduled cleanup of stale resource groups](../Azure/scripts/cleanup-resource-groups.sh)
-
-### Work with GCP
-
-- [gcloud quickstart trip-ups](../GCP/notes/2026-09-20-gcloud-sdk-quickstart-trip-ups.md)
-- [Launch a VM, firewall rule, and SSH in](../GCP/scripts/2026-09-21-launch-vm-firewall-and-ssh.sh)
-- [Instance template with a startup script](../GCP/configs/2026-09-21-instance-template-with-startup-script.yaml)
-- [Deploy a Cloud Run service with generated Terraform](../GCP/scripts/build-cloud-run-service-terraform.py) — Writes a minimal `.tf`, runs `init`/`plan`/`apply`, and prints the service URL.
-- [Create a GCS bucket and set up IAM](../GCP/scripts/create-gcs-bucket-and-setup-iam.sh)
-- [List Compute instances and GCS buckets](../GCP/snippets/2026-08-23-list-compute-and-gcs-with-gcloud.sh)
-- [Install gcloud CLI and configure credentials](../GCP/scripts/2026-08-23-install-gcloud-cli-and-configure-creds.sh)
-
-### Work with Helm
-
-- [Helm quickstart trip-ups](../Helm/notes/2026-08-07-helm-quickstart-tripups.md)
-- [Values management approaches](../Helm/docs/values-management-approaches.md)
-- [`demo-chart` fixture for the values walkthrough](../Helm/manifests/demo-chart/README.md)
-- [Demo web service chart](../Helm/scripts/demo-web-service-chart.sh)
-- [Live-release values](../Helm/configs/2026-09-02-live-release-values.yaml)
-- [Production-deployment values](../Helm/configs/2026-08-30-production-deployment-values.yaml)
-- [Live-values config](../Helm/configs/2026-08-29-live-values.yaml)
-- [Chart inspection config](../Helm/configs/2026-07-23-first-helm-chart-inspection.yaml)
-- [Redis chart](../Helm/manifests/redis-chart/Chart.yaml)
-- [nginx chart with custom values](../Helm/snippets/2026-08-11-nginx-helm-chart-custom-values.sh)
-- [Reusable microservice chart](../Helm/templates/microservice-chart/README.md)
-- [Microservice chart defaults](../Helm/templates/microservice-chart/values.yaml)
-- [Shared base values for multi-cluster GitOps](../Helm/configs/multi-cluster-gitops-values.yaml)
-- [Package the sample app with Helm](../learn/07-kubernetes/06-helm-package-app.md) — build and install a Helm chart for the sample app
-- [Chart testing with `ct lint`](../Helm/docs/chart-testing-ct-lint.md)
-- [Validate chart values across envs](../Helm/scripts/validate-chart-values-across-environments.sh)
-
-### Scan for vulnerabilities
-
-- [Trivy CLI exploration](../Trivy/notes/2026-06-25-exploring-trivy-cli.md)
-- [Quickstart follow-along](../Trivy/notes/2026-09-02-trivy-quickstart-follow-along.md)
-- [Choose a scan mode and wire it into a pipeline](../Trivy/docs/choosing-scan-modes-and-pipeline-wiring.md)
-- [Scan a container image](../Trivy/scripts/2026-06-26-scanned-first-container-image.sh)
-- [Fail a build on critical CVEs](../Trivy/snippets/2026-08-16-scan-image-fail-critical-cves.py)
-- [Config with scan policies](../Trivy/configs/2026-08-27-trivy-config-with-scan-policies.yaml)
-- [Repo scan workflow with SARIF output](../Trivy/scripts/trivy-fs-repo-scan-workflow.sh)
-- [Batch image scanning from a file](../Trivy/scripts/scan-images-from-file-consolidated-sarif.sh)
-- [Policy-as-code with OPA/Rego](../Trivy/scripts/trivy-policy-as-code-opa-rego.sh) — write custom Rego policies, bundle them, and scan images and manifests against them with a severity-filtered summary
-- [SBOM generation and vulnerability reporting](../Trivy/docs/trivy-sbom-generation-and-vulnerability-reporting.md) — Generate SBOMs in CycloneDX/SPDX and produce vulnerability reports for compliance and audit workflows
-- [Scan the sample app image with Trivy](../learn/04-containers/07-trivy-scan-image.md) — Trivy image-scan quickstart for the sample application image
-
-### Collect metrics
+### Observe with Prometheus
 
 - [Prometheus primer](../Prometheus/notes/0000-primer-prometheus.md)
+- [Install Prometheus and verify the metrics endpoint](../Prometheus/scripts/2026-07-23-install-prometheus-and-verify-metrics.sh)
 - [Minimal scrape config](../Prometheus/configs/2026-07-23-minimal-scrape-config.yml)
-- [Container monitoring config](../Prometheus/configs/2026-09-05-minimal-container-monitoring-config.yml)
-- [Install Prometheus and verify metrics](../Prometheus/scripts/2026-07-23-install-prometheus-and-verify-metrics.sh)
-- [Write a custom application exporter (Python)](../Prometheus/scripts/custom-app-exporter.py)
-- [Write a custom metrics collector (Go)](../Prometheus/scripts/custom-app-metrics-collector.go)
-- [Custom metrics service (Python)](../Prometheus/scripts/custom-metrics-service.py)
 - [Recording rules vs alerting rules](../Prometheus/configs/recording-vs-alerting-rules.yaml)
-- [Check target health with PromQL](../Prometheus/snippets/2026-09-05-promql-target-health-check.sh)
-- [Production Prometheus config](../Prometheus/configs/production-prometheus.yml)
-- [Prometheus + Alertmanager + Grafana stack template](../Prometheus/templates/prometheus-alertmanager-grafana-stack/README.md)
-- [Prometheus + Kubernetes integration](../Prometheus/docs/prometheus-kubernetes-integration.md)
-
-### Get paged when something breaks
-
-- [Wire Alertmanager to PagerDuty with on-call rotations](../Prometheus/docs/alertmanager-pagerduty-oncall-rotations.md)
-
-### Trace a request
-
-- [OpenTelemetry primer](../otel/notes/0000-primer-opentelemetry.md)
-- [Install a collector and run the OTLP pipeline](../otel/scripts/2026-09-26-install-collector-and-run-otlp-pipeline.sh)
-- [First trace span with the Python SDK](../otel/snippets/2026-09-26-first-trace-span.py)
-- [Quickstart trip-ups — ports, pipeline order, noisy log output](../otel/notes/2026-09-30-quickstart-trip-ups.md)
-- [Minimal Collector OTLP export config](../otel/configs/2026-09-30-collector-otlp-export.yaml)
-- [Instrumented Go HTTP server — a span and a counter per request](../otel/snippets/2026-09-30-instrumented-http-server.go)
-- [Real Collector pipeline: OTLP in, memory_limiter and batch, Prometheus and OTLP out](../otel/configs/collector-otlp-real-pipeline.yaml)
-- [Context propagation: W3C tracecontext vs B3](../otel/docs/context-propagation-w3c-vs-b3.md) — what breaks when the format is mismatched or dropped between hops
-- [Custom span processor and resource detector](../otel/scripts/custom-span-processor-resource-detector.py) — stamps app attributes onto every span and batch-exports to an OTLP endpoint
+- [Alertmanager to PagerDuty routing](../pro/docs/integrating-prometheus-with-related-tools.md)
 
 ### Visualize metrics
 
@@ -395,8 +286,8 @@
 - [Build a multi-panel service dashboard via Grafana HTTP API](../graf/scripts/build-multi-panel-service-dashboard-via-http-api.py)
 
 ### Ship metrics to Grafana Cloud
-- [Grafana Cloud datasource config](../Grafana Cloud/configs/grafana-cloud-datasource.yaml) — Datasource provisioning for Grafana Cloud.
 
+- [Grafana Cloud datasource config](../Grafana Cloud/configs/grafana-cloud-datasource.yaml) — Datasource provisioning for Grafana Cloud.
 - [First hosted dashboard in Grafana Cloud](../grafc/notes/2026-09-30-first-hosted-dashboard.md)
 - [Agent scrape config — unix exporter on a 15s interval](../grafc/configs/2026-09-30-minimal-metrics-scrape-config.yaml)
 - [Create a dashboard over the Grafana HTTP API](../grafc/snippets/2026-09-30-first-dashboard-over-http.js)
@@ -445,3 +336,21 @@
 - [Network troubleshooting patterns](../docs/concepts/networking-fundamentals/notes/2026-08-07-network-troubleshooting-patterns.md)
 - [Kubernetes pod troubleshooting shell](../Kubernetes/snippets/pod-troubleshoot-shell.sh)
 - [Ansible playbook troubleshooting](../Ansible/notes/2026-06-13-ansible-playbook-troubleshooting.md)
+
+### Trace with OpenTelemetry
+
+- [OpenTelemetry primer](../otel/notes/0000-primer-opentelemetry.md)
+- [Install the collector and run an OTLP pipeline](../otel/scripts/2026-09-26-install-collector-and-run-otlp-pipeline.sh)
+- [First trace and span](../otel/snippets/2026-09-26-first-trace-span.py)
+- [Instrumented HTTP server in Go](../otel/snippets/2026-09-30-instrumented-http-server.go)
+- [Context propagation: W3C vs B3](../otel/docs/context-propagation-w3c-vs-b3.md)
+
+### GitOps with ArgoCD and Flux CD
+
+- [ArgoCD primer](../ArgoCD/notes/0000-primer-argocd.md)
+- [Install ArgoCD and reach the UI](../ArgoCD/scripts/2026-07-23-install-argocd-and-access-ui.sh)
+- [Sync an app and verify health](../ArgoCD/snippets/2026-09-09-sync-app-and-verify-health.sh)
+- [Flux CD quickstart trip-ups](../FluxCD/notes/2026-09-30-flux-quickstart-trip-ups.md)
+- [Install the Flux CLI and run a pre-flight check](../FluxCD/scripts/2026-09-19-install-flux-cli-and-run-flux-check-pre.sh)
+- [Bootstrap Flux on Kind](../FluxCD/scripts/bootstrap-flux-on-kind.sh)
+- [Minimal GitRepository and Kustomization](../FluxCD/configs/2026-09-30-minimal-gitrepository-and-kustomization.yaml)
