@@ -84,4 +84,4 @@ Primers, notes, scripts, configs, manifests, snippets, notebooks, Dockerfiles, a
 Currently keeping the navigation and coverage tables in sync with the tool folders on disk.
 
 ---
-_Last updated: 2026-11-30_
+_Last updated: 2026-12-03_
