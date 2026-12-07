@@ -93,6 +93,7 @@
 - [Terraform local file config](../Terraform/configs/local-file.tf)
 - [Terraform reusable S3 module](../Terraform/configs/reusable-s3-module/README.md)
 - [Terraform provider schema contract](../Terraform/configs/provider-schema-contract.json) — required arguments and attributes declared as JSON for the schema validation CLI
+
 - [Terraform module registry publishing workflow template](../Terraform/templates/terraform-module-registry-publishing/README.md) — complete module structure with CI/CD pipeline that validates, tests, and publishes modules on version tags
 - [Docker Compose multi-service config](../Docker/configs/multi-service-app.yaml)
 - [Production Compose stack](../Docker/manifests/production-compose-stack.yaml)
@@ -151,6 +152,8 @@
 - [KV v2 write/read/list round-trip in Python](../vlt/scripts/2026-10-07-write-read-list-kv-v2-secret.py)
 - [Dynamic database credentials with Vault engine](../vlt/scripts/dynamic-database-credentials.py) — Enables the database secrets engine, configures a PostgreSQL connection, creates a role, and generates/revokes dynamic credentials using hvac.
 - [Least-privilege read-only policy bound to a group](../vlt/configs/2026-10-07-minimal-read-only-policy-bound-to-group.hcl)
+- [App read-only policy](../Vault/configs/app-read-only-policy.hcl) — Least-privilege read-only Vault policy bound to a group.
+- [Vault KV basics](../learn/10-security/02-vault-kv-basics.md) — Vault KV v2 secrets engine basics.
 
 ### Rotate a credential across many repositories
 
@@ -266,6 +269,9 @@
 - [Reusable custom-resource reconciliation core](../Kubernetes/scripts/custom-resource-reconciliation-controller.go)
 - [Kubebuilder operator scaffold](../Kubernetes/templates/kubebuilder-operator-scaffold/README.md)
 - [Run the sample app on a local cluster](../learn/07-kubernetes/02-k8s-deploy-app.md) — deploy the sample app to a local Kubernetes cluster
+- [Incident runbook](../Kubernetes/configs/incident-runbook.yaml) — Incident runbook for Kubernetes workloads.
+- [Inject failure](../Kubernetes/scripts/inject-failure.sh) — Inject failure into a Kubernetes pod for resilience testing.
+- [Incident drill](../learn/11-operations/01-incident-drill.md) — Kubernetes incident response drill.
 
 ### Observe with Prometheus
 
@@ -294,6 +300,7 @@
 - [Grafana Cloud quickstart trip-ups](../grafc/notes/2026-10-13-grafana-cloud-quickstart-trip-ups.md)
 - [Prometheus remote-write config for Grafana Cloud](../grafc/configs/2026-10-19-prometheus-remote-write-grafana-cloud.yaml)
 - [Create Grafana Cloud stack and send metrics](../grafc/scripts/2026-10-19-create-stack-and-send-metrics.py)
+- [Ship metrics to Grafana Cloud](../learn/12-electives/09-grafana-cloud-shipping.md) — Ship metrics to a Grafana Cloud stack.
 
 ### Check a target is actually up
 
@@ -324,6 +331,7 @@
 - [Parallelized CI stage runner](../docs/concepts/ci-cd-concepts/snippets/2026-08-08-parallelized-ci-stage-runner.sh)
 - [Branch protection, merge strategies, and release automation](../docs/concepts/version-control-concepts/docs/branch-protection-merge-strategies-release-automation.md)
 - [Build and test on every pull request](../learn/05-ci-cd/03-gha-build-test.md) — GitHub Actions workflow that runs the app's tests on each PR
+- [Supply-chain security in CI](../learn/10-security/01-supply-chain-in-ci.md) — Supply-chain security in CI pipelines.
 
 ### Troubleshoot a host
 
@@ -344,6 +352,12 @@
 - [First trace and span](../otel/snippets/2026-09-26-first-trace-span.py)
 - [Instrumented HTTP server in Go](../otel/snippets/2026-09-30-instrumented-http-server.go)
 - [Context propagation: W3C vs B3](../otel/docs/context-propagation-w3c-vs-b3.md)
+- [Collector debug config](../OpenTelemetry/configs/collector-debug.yaml) — OTel collector debug configuration.
+- [Demo app](../OpenTelemetry/scripts/demo-app.py) — Instrumented demo app for OpenTelemetry.
+
+### Run a Jenkins pipeline
+
+- [Jenkins pipeline trip-ups](../learn/12-electives/05-jenkins-pipeline.md) — Jenkins pipeline elective notes.
 
 ### GitOps with ArgoCD and Flux CD
 
@@ -354,3 +368,7 @@
 - [Install the Flux CLI and run a pre-flight check](../FluxCD/scripts/2026-09-19-install-flux-cli-and-run-flux-check-pre.sh)
 - [Bootstrap Flux on Kind](../FluxCD/scripts/bootstrap-flux-on-kind.sh)
 - [Minimal GitRepository and Kustomization](../FluxCD/configs/2026-09-30-minimal-gitrepository-and-kustomization.yaml)
+
+### Complete an end-to-end capstone
+
+- [Capstone exercise](../learn/11-operations/02-capstone.md) — End-to-end capstone exercise.
