@@ -154,6 +154,7 @@
 - [Least-privilege read-only policy bound to a group](../vlt/configs/2026-10-07-minimal-read-only-policy-bound-to-group.hcl)
 - [App read-only policy](../Vault/configs/app-read-only-policy.hcl) — Least-privilege read-only Vault policy bound to a group.
 - [Vault KV basics](../learn/10-security/02-vault-kv-basics.md) — Vault KV v2 secrets engine basics.
+- [Remove static secrets from the cluster](../learn/10-security/03-vault-secrets-in-kubernetes.md) — Inject Vault secrets into Kubernetes workloads.
 
 ### Rotate a credential across many repositories
 
@@ -294,6 +295,7 @@
 ### Ship metrics to Grafana Cloud
 
 - [Grafana Cloud datasource config](../Grafana Cloud/configs/grafana-cloud-datasource.yaml) — Datasource provisioning for Grafana Cloud.
+- [Prometheus remote-write config for Grafana Cloud](../Grafana Cloud/configs/prometheus-remote-write-grafana-cloud.yaml) — Ship a filtered set of series to a hosted Prometheus stack.
 - [First hosted dashboard in Grafana Cloud](../grafc/notes/2026-09-30-first-hosted-dashboard.md)
 - [Agent scrape config — unix exporter on a 15s interval](../grafc/configs/2026-09-30-minimal-metrics-scrape-config.yaml)
 - [Create a dashboard over the Grafana HTTP API](../grafc/snippets/2026-09-30-first-dashboard-over-http.js)
@@ -358,6 +360,7 @@
 ### Run a Jenkins pipeline
 
 - [Jenkins pipeline trip-ups](../learn/12-electives/05-jenkins-pipeline.md) — Jenkins pipeline elective notes.
+- [Declarative Jenkinsfile](../Jenkins/scripts/Jenkinsfile) — Build, test, and scan stages for the sample app.
 
 ### GitOps with ArgoCD and Flux CD
 
@@ -365,6 +368,7 @@
 - [Install ArgoCD and reach the UI](../ArgoCD/scripts/2026-07-23-install-argocd-and-access-ui.sh)
 - [Sync an app and verify health](../ArgoCD/snippets/2026-09-09-sync-app-and-verify-health.sh)
 - [Flux CD quickstart trip-ups](../FluxCD/notes/2026-09-30-flux-quickstart-trip-ups.md)
+- [Flux GitOps alternative](../learn/12-electives/08-flux-gitops-alternative.md) — Rebuild the GitOps flow with Flux instead of ArgoCD.
 - [Install the Flux CLI and run a pre-flight check](../FluxCD/scripts/2026-09-19-install-flux-cli-and-run-flux-check-pre.sh)
 - [Bootstrap Flux on Kind](../FluxCD/scripts/bootstrap-flux-on-kind.sh)
 - [Minimal GitRepository and Kustomization](../FluxCD/configs/2026-09-30-minimal-gitrepository-and-kustomization.yaml)
