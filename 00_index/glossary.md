@@ -190,6 +190,10 @@
 - **Dynamic child pipeline** — A child pipeline whose config file does not exist in Git: an earlier job generates it, publishes it as an artifact, and the trigger job points at the same path inside that artifact. The pattern for job sets only knowable at run time — one job per discovered service, per tenant, per matrix leg.
 - **`when: manual`** — A job-level keyword that parks a job until someone plays it in the UI or triggers it through the API; the usual shape for a production deploy gate a merge request must not cross on its own.
 - **Protected environment** — A GitLab environment that requires an approval before a job targeting it runs, and whose secrets are exposed only to that job; the platform-side counterpart to a `when: manual` gate.
+- **`services`** — Sidecar containers started alongside a job (e.g. `docker:dind`), reachable by their service hostname; the usual way a job gets a daemon or database for the length of its script.
+- **`before_script`** — Commands run before each job's `script` across the pipeline; a common home for setup such as `docker login` to the project registry.
+- **`CI_COMMIT_SHORT_SHA`** — A GitLab predefined variable holding the short commit SHA; use it to tag the image a pipeline builds so a deployed image points back to a commit.
+- **`CI_REGISTRY_IMAGE`** — A GitLab predefined variable holding the full path of the project's container-registry image; the base name a job uses when building and pushing an image.
 
 ## Infrastructure as Code Concepts
 
@@ -341,6 +345,9 @@
 - **PrometheusRule** — A Kubernetes CRD used by the Prometheus Operator to define alerting and recording rules as native cluster resources.
 - **`kubernetes_sd_configs`** — A Prometheus scrape configuration block that discovers scrape targets from the Kubernetes API; the `role` field (pod, service, endpoints, node) controls which objects become targets.
 - **`relabel_configs`** — A Prometheus relabeling configuration applied to discovered targets before scraping; used to filter, rename labels, or drop unwanted targets so only relevant endpoints are scraped.
+- **`remote_write`** — A Prometheus configuration block that pushes selected series to an external endpoint such as a Grafana Cloud stack, instead of only storing them locally; the push counterpart to scraping.
+- **`write_relabel_configs`** — Relabel rules applied to series just before remote write; keeping only a subset (e.g. `demo_http_*`) avoids shipping every series into a hosted ingestion cap.
+- **`promtool check config`** — The Prometheus CLI check that parses a config file and reports syntax errors; run it after editing `prometheus.yml` so a malformed remote-write block does not break the next restart.
 
 ## Monitoring & Observability
 
@@ -433,6 +440,10 @@
 - **Component resource** — A Pulumi component that bundles several child resources under one type and exports a typed interface (`export("vpc-id", ...)`), so callers never reach into the wiring. A reusable Network wrapping a VPC, subnets, and a gateway is the shape.
 - **StackReference** — A cross-stack handle (`StackReference.get("dev", "vpc-id")`) that lets one stack read another stack's exported outputs without sharing state files. The usual way stacks talk to each other instead of each one re-creating what it needs.
 - **Multi-stack project** — One `Pulumi.yaml` with several stacks (`dev`, `staging`, `prod`) pointing at separate program directories under `stacks/`, so each environment is its own code path while the shared components stay in one place.
+- **`pulumi up`** — Previews and then applies a stack's changes: it executes the program, shows the resource diff, asks for confirmation, and records the result in stack state.
+- **`pulumi destroy`** — Removes every resource the stack manages; follow it with `pulumi stack rm` to drop the stack's state history too when you are finished experimenting.
+- **`pulumi.export`** — Publishes a value from the program as a stack output, readable with `pulumi stack output` or from another stack through a StackReference.
+- **`.id` vs resource object** — `resource.id` is an `Output[str]` holding the provider-assigned ID, and arguments that want an ID take that value; `parent` and `depends_on` instead take the resource object itself. Mixing the two forms is the usual preview-time type error.
 
 ## Grafana
 
@@ -457,6 +468,9 @@
 - **Remote write** — The push-side counterpart to scraping: the agent sends samples to the Cloud stack's `/api/prom/push` endpoint instead of waiting to be polled. Without it the samples are collected and then discarded, which is the usual reason a first agent config looks like it is working but nothing appears in the UI.
 - **API token** — The credential the agent presents to the Grafana Cloud API. It carries a specific set of instance permissions, so scoping it to just the one stack is worth the extra step — a token that can read every stack is a token you do not want in a repo.
 - **`uid`** — The stable string identifier a dashboard or folder needs to be addressable by API and URL. Without one, an imported or POSTed dashboard exists but is not listed anywhere, which is the usual reason a scripted "create a dashboard" call appears to do nothing.
+- **Cloud Access Policy token** — The credential a Grafana Cloud stack issues for sending data to it; scope it to the one stack and the one scope needed, because it is shown only once when created and cannot be read back.
+- **Metrics instance ID** — The numeric ID of a stack's Prometheus instance; it is the username for remote write and appears in the stack's `grafana.net/api/prom` endpoint.
+- **`metrics:write`** — The scope a Cloud Access Policy token needs to accept remote-written samples; a token without it is rejected with `401 Unauthorized`.
 
 ## OpenTelemetry
 
@@ -493,6 +507,8 @@
 - **Credentials Binding** — The mechanism that injects secrets (username/password, SSH key, secret text) into a Pipeline as environment variables without writing them to the console log.
 - **Pipeline Agent** — Where the Pipeline runs. `agent any` picks any available executor; `agent { docker { image '...' } }` runs inside a container; `agent { kubernetes { yaml '...' } }` runs on a cluster pod.
 - **Post Section** — A block in a Declarative Pipeline that runs after the main stages (`always`, `success`, `failure`, `unstable`, `changed`, `fixed`) — useful for cleanup, notifications, or artifact archival.
+- **Jenkins controller** — The central Jenkins process that owns jobs and hands work to agents; where you create a Pipeline job and read its stage results.
+- **Pipeline job** — A job whose definition comes from a `Jenkinsfile` in source control rather than from configuration in the UI; the controller checks out the repository and runs the stages it finds.
 
 ## Ansible
 
