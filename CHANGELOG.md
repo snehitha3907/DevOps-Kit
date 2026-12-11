@@ -183,7 +183,7 @@
 
 ## 2026-10-12
 
-- Added Kubernetes operator scaffold generated with Kubebuilder v4: a WebApp custom resource (v1alpha1) with controller reconciling Deployment, Service, and Ingress, plus CRD bases, RBAC, manager config, and a sample — ready to extend with `kubebuilder create api` (k8s-023) (`Kubernetes/templates/kubebuilder-operator-scaffold/`)
+- Added Kubernetes operator scaffold built with Kubebuilder v4: a WebApp custom resource (v1alpha1) with controller reconciling Deployment, Service, and Ingress, plus CRD bases, RBAC, manager config, and a sample — ready to extend with `kubebuilder create api` (k8s-023) (`Kubernetes/templates/kubebuilder-operator-scaffold/`)
 - Added Docker BuildKit advanced features guide: cache mounts with explicit scoping, secret and SSH mounts for build-time credentials, multi-stage hygiene, and leak verification (doc-063) (`Docker/docs/docker-buildkit-cache-mounts-secrets.md`)
 - Added Ansible execution environments guide: pinning the 14.5.0 line, writing the EE definition file, building and testing the image with ansible-builder/ansible-navigator, and rolling it out tag-by-tag with rollback (ans-029) (`Ansible/docs/ansible-execution-environments-custom-images.md`)
 - Added Kubernetes operator scaffold with Kubebuilder: API types, controller reconciliation, CRD bases, RBAC, manager config and samples (k8s-023) (`Kubernetes/templates/kubebuilder-operator-scaffold/README.md`)
