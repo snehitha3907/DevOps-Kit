@@ -32,7 +32,7 @@ Automated publishing workflow for Terraform modules to the public or private Ter
 ├── outputs.tf                      # Output values
 ├── versions.tf                     # Provider and Terraform version constraints
 ├── providers.tf                    # Provider configurations
-├── README.md                       # Module documentation (auto-generated)
+├── README.md                       # Module documentation
 ├── CHANGELOG.md                    # Version history
 ├── .terraform-docs.yml             # terraform-docs configuration
 ├── .tflint.hcl                     # TFLint configuration

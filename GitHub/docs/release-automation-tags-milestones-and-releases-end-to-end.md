@@ -75,7 +75,7 @@ built-in help (`gh release create --help`) documents a few more flags than I use
 
 5. **Let GitHub generate the notes next time.** Once PRs are consistently
    assigned to milestones, hand-written notes become the bottleneck. For the
-   following release I use auto-generated notes, anchored at the previous tag:
+   following release I use GitHub's generated release notes, anchored at the previous tag:
 
    ```bash
    gh release create v1.5.0 --generate-notes --notes-start-tag v1.4.2
@@ -93,7 +93,7 @@ built-in help (`gh release create --help`) documents a few more flags than I use
   (add `--exclude-drafts` to hide drafts).
 - `gh release view v1.4.2 --json assets --jq '.assets[].name'` lists every
   uploaded asset for the tag.
-- Open the release page in the browser and confirm the auto-generated notes
+- Open the release page in the browser and confirm the generated release notes
   reference the PRs that were assigned to the milestone.
 - `git fetch --tags origin` pulls the remote tag state back into the local clone.
 

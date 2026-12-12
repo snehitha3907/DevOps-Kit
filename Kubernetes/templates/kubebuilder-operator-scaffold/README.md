@@ -8,7 +8,7 @@ sources:
 
 # Kubebuilder Operator Scaffold
 
-> Kubernetes operator scaffold generated with Kubebuilder v4, implementing a WebApp custom resource with Deployment, Service, and Ingress management.
+> Kubernetes operator scaffold built with Kubebuilder v4, implementing a WebApp custom resource with Deployment, Service, and Ingress management.
 
 ## Purpose
 
