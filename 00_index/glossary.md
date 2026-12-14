@@ -492,6 +492,19 @@
 - **OTLP endpoint** — The address a client exporter is pointed at, e.g. `localhost:4317` for a collector running on the same machine. It is the one setting most often wrong when a span silently goes nowhere: check the port matches the receiver the collector actually has enabled.
 - **Pipeline** — The named entry under `service.pipelines` that wires receivers, processors, and exporters together for one signal type. The order in that line reads receivers, then processors, then exporters, and the collector refuses to start if the stages are listed any other way.
 
+## Prometheus
+
+- **Prometheus** — Open-source monitoring and alerting toolkit that scrapes metrics from instrumented targets and stores them as timestamped time series.
+- **Scrape config** — A `scrape_configs` block listing the targets Prometheus polls for metrics, with a job name, scrape interval, and static or service-discovered targets.
+- **Exporter** — A small agent that translates third-party or host metrics into the Prometheus format (e.g. Node Exporter for CPU, memory, and disk metrics).
+- **PromQL** — Prometheus's query language for selecting, filtering, and aggregating time-series data.
+- **Recording rule** — A precomputed PromQL expression saved as a new named time series, so dashboards and alerts reuse one stored result instead of re-running a heavy query on every refresh.
+- **Alerting rule** — A rule that evaluates a PromQL condition and fires when it stays true for a `for` duration, preventing transient blips from paging on-call.
+- **Alertmanager** — Receives alerts from Prometheus, deduplicates and groups them by labels, and routes them to email, Slack, PagerDuty, or other receivers.
+- **ServiceMonitor** — A Kubernetes custom resource that tells the Prometheus Operator which pods to scrape, based on label selectors.
+- **remote_write** — A configuration block that pushes selected series to an external endpoint such as Grafana Cloud, instead of storing them locally only.
+- **scrape_interval** — How often Prometheus pulls metrics from a target; shorter intervals give finer resolution at the cost of storage.
+
 ## Jenkins
 
 - **Jenkins** — An open-source automation server that provides hundreds of plugins to support building, deploying, and automating any project.
