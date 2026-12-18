@@ -7,7 +7,7 @@
 
 ## Who this is for
 
-A working devops engineer's shelf of first-contact notes, runnable snippets, and configs. Grab what you need and adapt it: most tool folders pair a primer with material you can copy straight into your own project. It deliberately does not try to replace each tool's official docs.
+A working devops engineer's quick-reference of first-contact notes, runnable snippets, and configs. Grab what you need and adapt it: most tool folders pair a primer with material you can copy straight into your own project. It deliberately does not try to replace each tool's official docs, and it is not a tutorial site.
 
 ## What's in here
 
@@ -38,6 +38,7 @@ Primers, notes, scripts, configs, manifests, snippets, notebooks, Dockerfiles, a
 - **Grafana/** — Primer, dashboards, provisioning, and Prometheus/Alertmanager wiring.
 - **Grafana Cloud/** — Hosted dashboards, agent scrape config, remote write, and HTTP-API dashboards.
 - **Helm/** — Chart inspection, values files, demo and Redis charts, microservice chart, and chart testing.
+- **HashiCorp Vault/** — Primer, dev server, KV engine, secret injection, and least-privilege policies.
 - **Jenkins/** — Primer, declarative pipeline syntax, Jenkinsfile, and a first CLI job.
 - **Kubernetes/** — kubectl notes, workloads, probes, Gateway API, HPA/PDB, overlays, and an operator scaffold.
 - **OpenTelemetry/** — Collector install, OTLP export, context propagation, and instrumented services.
@@ -46,7 +47,6 @@ Primers, notes, scripts, configs, manifests, snippets, notebooks, Dockerfiles, a
 - **Pulumi/** — Primer, Python and TypeScript scaffolds, multi-stack structure, and reusable components.
 - **Terraform/** — Primer, modules, workspaces, remote state, 1.9 migration, testing, and registry publishing.
 - **Trivy/** — Image and filesystem scanning, scan modes, severity policies, and OPA/Rego policy-as-code.
-- **HashiCorp Vault/** — Primer, dev server, KV engine, secret injection, and least-privilege policies.
 - **docs/** — Foundational concept primers (CI/CD, containers, IaC, Linux, monitoring, networking, scripting, version control).
 - **learn/** — Guided exercises referenced by the learning path.
 
@@ -58,28 +58,28 @@ A few tools also keep short-form folders (`tf/`, `k8s/`, `graf/`, `vlt/`, and ot
 
 | Tool | Notes | Docs | Snippets | Scripts | Configs | Manifests | Notebooks | Dockerfiles | Templates | Last verified |
 |---|---|---|---|---|---|---|---|---|---|---|
-| AWS | 2 | 2 | 3 | 7 | 3 | — | 1 | — | 7 | 2026-10-26 |
-| Ansible | 10 | 7 | 2 | 4 | 10 | 10 | 2 | 1 | 68 | 2026-11-13 |
+| AWS | 2 | 2 | 3 | 7 | 3 | — | 1 | — | 7 | 2026-10-07 |
+| Ansible | 10 | 7 | 2 | 4 | 10 | 10 | 2 | 1 | 68 | 2026-10-28 |
 | ArgoCD | 3 | 2 | 1 | 3 | 3 | 2 | — | — | 13 | 2026-10-20 |
-| Azure | 4 | 2 | 3 | 5 | 2 | 2 | — | — | 10 | 2026-10-29 |
-| Docker | 6 | 11 | 2 | 5 | 1 | 9 | 3 | 9 | 12 | 2026-11-09 |
+| Azure | 4 | 2 | 3 | 5 | 2 | 2 | — | — | 10 | 2026-10-08 |
+| Docker | 6 | 11 | 2 | 5 | 1 | 9 | 3 | 9 | 12 | 2026-10-29 |
 | Flux CD | 2 | 2 | — | 2 | 2 | — | — | — | — | 2026-10-20 |
-| GCP | 2 | 1 | 2 | 6 | 4 | — | — | — | — | 2026-10-30 |
-| Git | 6 | 15 | 1 | 14 | — | — | 3 | — | 46 | 2026-10-28 |
-| GitHub | 11 | 7 | 3 | 7 | 7 | 1 | 2 | 1 | 17 | 2026-12-11 |
+| GCP | 2 | 1 | 2 | 6 | 4 | — | — | — | — | 2026-09-28 |
+| Git | 6 | 15 | 1 | 14 | — | — | 3 | — | 46 | 2026-10-27 |
+| GitHub | 11 | 7 | 3 | 7 | 7 | 1 | 2 | 1 | 17 | 2026-10-10 |
 | GitHub Actions | 5 | 7 | 1 | 4 | 5 | — | — | 1 | 3 | 2026-10-27 |
-| GitLab CI | 4 | 2 | 1 | 5 | 5 | — | — | 1 | 8 | 2026-11-26 |
-| Grafana | 4 | 3 | — | 2 | 4 | — | — | — | — | 2026-11-20 |
-| Grafana Cloud | 2 | — | 1 | 1 | 4 | — | — | — | — | 2026-11-24 |
-| HashiCorp Vault | 3 | 2 | — | 4 | 3 | — | — | — | — | 2026-11-21 |
-| Helm | 3 | 6 | 1 | 5 | 5 | 15 | 1 | — | 27 | 2026-10-25 |
-| Jenkins | 2 | — | — | 2 | — | — | — | — | — | 2026-11-24 |
-| Kubernetes | 10 | 6 | 2 | 5 | 2 | 7 | 2 | — | 70 | 2026-12-11 |
-| OpenTelemetry | 2 | 2 | 2 | 3 | 3 | — | — | — | — | 2026-11-20 |
-| OpenTofu | 2 | 4 | — | 3 | 2 | — | 2 | — | 6 | 2026-10-11 |
+| GitLab CI | 4 | 2 | 1 | 5 | 5 | — | — | 1 | 8 | 2026-10-22 |
+| Grafana | 4 | 3 | — | 2 | 4 | — | — | — | — | 2026-10-20 |
+| Grafana Cloud | 2 | — | 1 | 1 | 4 | — | — | — | — | — |
+| HashiCorp Vault | 3 | 2 | — | 4 | 3 | — | — | — | — | 2026-10-25 |
+| Helm | 3 | 6 | 1 | 5 | 5 | 15 | 1 | — | 27 | 2026-10-21 |
+| Jenkins | 2 | — | — | 2 | — | — | — | — | — | — |
+| Kubernetes | 10 | 6 | 2 | 5 | 2 | 7 | 2 | — | 70 | 2026-10-25 |
+| OpenTelemetry | 2 | 2 | 2 | 3 | 3 | — | — | — | — | 2026-10-14 |
+| OpenTofu | 2 | 4 | — | 3 | 2 | — | 2 | — | 6 | 2026-10-10 |
 | Prometheus | 2 | 4 | 1 | 6 | 5 | 3 | 1 | — | 18 | 2026-10-29 |
-| Pulumi | 2 | 2 | 1 | 4 | 3 | — | — | — | 13 | 2026-11-01 |
-| Terraform | 6 | 8 | 3 | 4 | 10 | 2 | 2 | — | 39 | 2026-12-11 |
+| Pulumi | 2 | 2 | 1 | 4 | 3 | — | — | — | 13 | 2026-10-14 |
+| Terraform | 6 | 8 | 3 | 4 | 10 | 2 | 2 | — | 39 | 2026-10-27 |
 | Trivy | 5 | 2 | 2 | 5 | 3 | — | — | — | — | 2026-10-19 |
 
 </details>
