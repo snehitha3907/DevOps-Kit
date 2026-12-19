@@ -89,4 +89,4 @@ A few tools also keep short-form folders (`tf/`, `k8s/`, `graf/`, `vlt/`, and ot
 Currently keeping the navigation and coverage tables in step with the tool folders on disk. First-contact notes and runnable material remain the main growth area.
 
 ---
-_Last updated: 2026-12-18_
+_Last updated: 2026-12-19_
