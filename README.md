@@ -1,5 +1,5 @@
 # DevOps-Kit
-> A working devops engineer's shelf — notes, snippets, and configs for cloud, containers, Kubernetes, GitOps, and CI/CD.
+> A working devops engineer's shelf — notes, snippets, and configs for AWS, Azure, GCP, Docker, Kubernetes, Terraform, OpenTofu, Ansible, Pulumi, Helm, ArgoCD, Flux CD, GitHub, GitLab CI, Jenkins, Prometheus, Grafana, OpenTelemetry, Trivy, and HashiCorp Vault.
 
 ![Last commit](https://img.shields.io/github/last-commit/snehitha3907/DevOps-Kit)  ![Top language](https://img.shields.io/github/languages/top/snehitha3907/DevOps-Kit)  ![Languages](https://img.shields.io/github/languages/count/snehitha3907/DevOps-Kit)  ![Repo size](https://img.shields.io/github/repo-size/snehitha3907/DevOps-Kit)
 
@@ -15,10 +15,10 @@ Primers, notes, scripts, configs, manifests, snippets, notebooks, Dockerfiles, a
 
 ## Quick links
 
-- [Pulumi first stack](learn/12-electives/07-pulumi-first-stack.md) — Recreate a VPC in Pulumi and compare it with the Terraform module.
+- [The network module again, in Pulumi](learn/12-electives/07-pulumi-first-stack.md) — Recreate a VPC in Pulumi and compare it with the Terraform module.
 - [GitLab CI sample app pipeline](GitLab CI/configs/gitlab-ci-sample-app-build-scan-push.yml) — Build, scan, and push a sample app image in one pipeline.
-- [GitLab CI pipeline notes](learn/12-electives/04-gitlab-ci-pipeline.md) — Elective notes on building a pipeline in GitLab CI.
-- [Flux GitOps alternative](learn/12-electives/08-flux-gitops-alternative.md) — Elective notes on replacing ArgoCD with Flux.
+- [Rebuild the sample app pipeline in GitLab CI](learn/12-electives/04-gitlab-ci-pipeline.md) — Elective notes on building a pipeline in GitLab CI.
+- [The GitOps setup again, with Flux](learn/12-electives/08-flux-gitops-alternative.md) — Elective notes on replacing ArgoCD with Flux.
 - [Grafana Cloud datasource config](Grafana Cloud/configs/grafana-cloud-datasource.yaml) — Provision Grafana to read a hosted Prometheus stack.
 
 ## Layout
@@ -29,7 +29,7 @@ Primers, notes, scripts, configs, manifests, snippets, notebooks, Dockerfiles, a
 - **ArgoCD/** — GitOps primer, Application and ApplicationSet manifests, installation, and health checks.
 - **Azure/** — CLI setup, Bicep and Python SDK, AKS cluster with addons, Container Apps, and cleanup.
 - **Docker/** — Dockerfiles, Compose stacks, build-strategy and networking notebooks, and health checks.
-- **FluxCD/** — Flux CLI primer, bootstrap, GitRepository/Kustomization manifests, and pre-flight checks.
+- **Flux CD/** — Flux CLI primer, bootstrap, GitRepository/Kustomization manifests, and pre-flight checks.
 - **GCP/** — gcloud setup, Compute and Cloud Storage, IAM, startup scripts, and scripted Cloud Run deployment.
 - **Git/** — Branching, hooks, worktrees, bisect, merge strategies, and repository scaffolds.
 - **GitHub/** — Repository operations, scaffolds, issue forms, branch protection, API examples, and release automation.
@@ -57,7 +57,7 @@ A few tools also keep short-form folders (`tf/`, `k8s/`, `graf/`, `vlt/`, and ot
 <details><summary>Coverage table</summary>
 
 | Tool | Notes | Docs | Snippets | Scripts | Configs | Manifests | Notebooks | Dockerfiles | Templates | Last verified |
-|---|---|---|---|---|---|---|---|---|---|---|
+|---|:-----:|:----:|:--------:|:-------:|:-------:|:---------:|:-----------:|:---------:|:---|
 | AWS | 2 | 2 | 3 | 7 | 3 | — | 1 | — | 7 | 2026-10-07 |
 | Ansible | 10 | 7 | 2 | 4 | 10 | 10 | 2 | 1 | 68 | 2026-10-28 |
 | ArgoCD | 3 | 2 | 1 | 3 | 3 | 2 | — | — | 13 | 2026-10-20 |
@@ -65,7 +65,7 @@ A few tools also keep short-form folders (`tf/`, `k8s/`, `graf/`, `vlt/`, and ot
 | Docker | 6 | 11 | 2 | 5 | 1 | 9 | 3 | 9 | 12 | 2026-10-29 |
 | Flux CD | 2 | 2 | — | 2 | 2 | — | — | — | — | 2026-10-20 |
 | GCP | 2 | 1 | 2 | 6 | 4 | — | — | — | — | 2026-09-28 |
-| Git | 6 | 15 | 1 | 14 | — | — | 3 | — | 46 | 2026-10-27 |
+| Git | 6 | 15 | 1 | 14 | — | — | 3 | — | 46 | 2026-09-25 |
 | GitHub | 11 | 7 | 3 | 7 | 7 | 1 | 2 | 1 | 17 | 2026-10-10 |
 | GitHub Actions | 5 | 7 | 1 | 4 | 5 | — | — | 1 | 3 | 2026-10-27 |
 | GitLab CI | 4 | 2 | 1 | 5 | 5 | — | — | 1 | 8 | 2026-10-22 |
@@ -89,4 +89,4 @@ A few tools also keep short-form folders (`tf/`, `k8s/`, `graf/`, `vlt/`, and ot
 Currently keeping the navigation and coverage tables in step with the tool folders on disk. First-contact notes and runnable material remain the main growth area.
 
 ---
-_Last updated: 2026-12-15_
+_Last updated: 2026-12-18_
